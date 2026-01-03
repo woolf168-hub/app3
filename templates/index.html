@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo List App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📝 My Todo List</h1>
+            <p class="subtitle">Stay organized and get things done</p>
+        </header>
+
+        <div class="todo-form">
+            <input 
+                type="text" 
+                id="taskInput" 
+                placeholder="Add a new task..." 
+                autocomplete="off"
+            >
+            <button id="addBtn" class="btn btn-primary">Add Task</button>
+        </div>
+
+        <div class="todo-stats">
+            <span id="totalCount">0</span> tasks total
+            <span id="completedCount">0</span> completed
+        </div>
+
+        <div id="todoList" class="todo-list">
+            <!-- Todos will be dynamically inserted here -->
+        </div>
+
+        <div id="emptyState" class="empty-state">
+            <p>No tasks yet. Add one above to get started!</p>
+        </div>
+    </div>
+
+    <!-- Edit Modal -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Edit Task</h2>
+            <input type="text" id="editInput" placeholder="Edit task...">
+            <div class="modal-actions">
+                <button id="saveEditBtn" class="btn btn-primary">Save</button>
+                <button id="cancelEditBtn" class="btn btn-secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
+
