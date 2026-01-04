@@ -5,11 +5,23 @@ from datetime import datetime
 
 app = Flask(__name__)
 
-# Database setup
-DATABASE = 'todos.db'
+# Database setup - use persistent volume on Fly.io
+# On Fly.io, use /data directory which is mounted as a persistent volume
+# Locally, use the current directory
+if os.path.exists('/data'):
+    # Running on Fly.io with volume mount
+    DATABASE_PATH = '/data'
+else:
+    # Running locally
+    DATABASE_PATH = '.'
+DATABASE = os.path.join(DATABASE_PATH, 'todos.db')
 
 def init_db():
     """Initialize the database with todos table"""
+    # Ensure the database directory exists
+    db_dir = os.path.dirname(DATABASE)
+    if db_dir:
+        os.makedirs(db_dir, exist_ok=True)
     conn = sqlite3.connect(DATABASE)
     c = conn.cursor()
     c.execute('''
@@ -126,5 +138,6 @@ def delete_todo(todo_id):
 
 if __name__ == '__main__':
     init_db()
-    app.run(debug=True, host='0.0.0.0', port=5000)
+    port = int(os.environ.get('PORT', 8080))
+    app.run(debug=False, host='0.0.0.0', port=port)
 
